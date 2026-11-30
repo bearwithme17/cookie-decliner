@@ -22,9 +22,11 @@ The extension sends nothing anywhere and writes no logs. The only thing it saves
 
 ## Install
 
-Signed versions that install with one click are on the way for all three browsers: Firefox (in Mozilla's review now), Chrome and Safari. Until then, install it as described below.
+**Firefox:** install it from Mozilla's add-on store: https://addons.mozilla.org/firefox/addon/cookie-decliner1/. Firefox then keeps it up to date.
 
-First download this project from GitHub (**Code → Download ZIP**, then unzip it) or run `git clone`.
+Signed versions for Chrome and Safari are on the way. Until then, install it as described below.
+
+For Chrome, Safari or the Firefox test version, first download this project from GitHub (**Code → Download ZIP**, then unzip it) or run `git clone`.
 
 ### Chrome
 
@@ -35,9 +37,7 @@ First download this project from GitHub (**Code → Download ZIP**, then unzip i
 
 ### Firefox
 
-Normal Firefox only installs extensions that Mozilla has signed.
-
-If a signed `.xpi` file is attached under [Releases](../../releases), download it, open `about:addons`, click the gear icon and choose **Install Add-on From File**.
+Install it from the [add-on store](https://addons.mozilla.org/firefox/addon/cookie-decliner1/) (**Add to Firefox**). The signed `.xpi` files are also attached under [Releases](../../releases): download one, open `about:addons`, click the gear icon and choose **Install Add-on From File**.
 
 To try the extension without a signed file, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `extension/manifest.json`. Firefox removes it again when it restarts.
 
@@ -110,7 +110,7 @@ set -a; . ~/.web-ext-keys; set +a
 node tools/web-ext.mjs sign --source-dir extension --ignore-files "_metadata" "_metadata/**" ".amo-upload-uuid" --channel unlisted --artifacts-dir dist
 ```
 
-The keys then never appear on the command line or in your shell history.
+The keys then never appear on the command line or in your shell history. The add-on ID in `extension/manifest.json` belongs to the store listing, so in your own copy change `browser_specific_settings.gecko.id` to an ID of your own first.
 
 ### Updating the rules
 
