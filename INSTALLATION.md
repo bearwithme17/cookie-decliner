@@ -1,16 +1,16 @@
 # Cookie Decliner installieren
 
-Stand: 23.11.2026. Chrome und Firefox laden den Unterordner `extension` in diesem Projektordner.
+Stand: 30.11.2026. Chrome und Firefox laden den Unterordner `extension` in diesem Projektordner.
 Safari lädt eine Mac-App, die du mit Xcode aus diesem Ordner baust.
 Lass den Projektordner an seinem Platz; Chrome liest die Dateien bei jedem Start von dort.
 
 | Browser | Temporär | Dauerhaft | Stand |
 |---|---|---|---|
 | Chrome | entfällt | „Entpackte Erweiterung laden" | getestet |
-| Firefox | über `about:debugging` | signierte `.xpi` (Mozilla) | Ablehnen und Löschen getestet; Signatur durch Mozilla ausstehend |
+| Firefox | über `about:debugging` | aus dem Mozilla-Store | Ablehnen und Löschen getestet; im Store seit 30.11.2026 |
 | Safari | „Unsignierte Erweiterungen erlauben" | mit eigener Apple-ID signieren | Ablehnen, Privacy-Signal und Cookie-Löschen getestet; Seitenspeicher wird nicht gelöscht |
 
-**Kurz gesagt:** In Chrome einmal laden, fertig. In Firefox erst temporär ausprobieren, dann über Weg A dauerhaft installieren. In Safari die App bauen und einmal starten.
+**Kurz gesagt:** In Chrome einmal laden, fertig. In Firefox aus dem Mozilla-Store installieren. In Safari die App bauen und einmal starten.
 
 ---
 
@@ -37,7 +37,15 @@ In Chrome gibt es keinen Unterschied zwischen temporär und dauerhaft: Eine entp
 
 ## Firefox
 
-Das normale Firefox installiert dauerhaft nur signierte Erweiterungen. Zum Ausprobieren reicht der temporäre Weg.
+### Aus dem Mozilla-Store (empfohlen)
+
+1. https://addons.mozilla.org/firefox/addon/cookie-decliner1/ öffnen und **Zu Firefox hinzufügen** klicken.
+2. `about:addons` → **Cookie Decliner** → Reiter **Berechtigungen** → **Auf Ihre Daten für alle Websites zugreifen** einschalten. Ohne diesen Schalter läuft die Erweiterung auf keiner Seite.
+3. Für private Fenster: Reiter **Details** → **In privaten Fenstern ausführen** → **Erlauben**.
+
+Firefox installiert neue Versionen danach selbst.
+
+Die anderen Wege unten sind nur zum Ausprobieren eigener Änderungen nötig. Das normale Firefox installiert dauerhaft nur signierte Erweiterungen.
 
 ### Temporär (weg nach jedem Firefox-Neustart)
 
@@ -51,9 +59,9 @@ Nach jedem Firefox-Neustart ist die Erweiterung weg: Schritte 1 bis 3 wiederhole
 
 Nach einer Änderung an den Dateien: unter `about:debugging` bei Cookie Decliner **Neu laden** klicken und Schritt 5 prüfen.
 
-### Dauerhaft, Weg A: selbst signieren (empfohlen)
+### Eigene Änderungen dauerhaft, Weg A: selbst signieren
 
-Du brauchst ein eigenes Mozilla-Konto. Der Code wird dabei zur automatischen Prüfung an Mozilla hochgeladen, aber nicht öffentlich gelistet.
+Du brauchst ein eigenes Mozilla-Konto. Der Code wird dabei zur automatischen Prüfung an Mozilla hochgeladen, aber nicht öffentlich gelistet. Die Add-on-ID in `extension/manifest.json` gehört zum Store-Eintrag; in einer eigenen Kopie `browser_specific_settings.gecko.id` vorher auf eine eigene ID ändern.
 
 1. Auf `https://addons.mozilla.org/developers/addon/api/key/` anmelden und API-Schlüssel erzeugen. Du bekommst einen **JWT-Aussteller** und ein **JWT-Geheimnis**.
 2. Die beiden in eine Datei schreiben, die nur du lesen kannst, z. B. `~/.web-ext-keys` (danach `chmod 600 ~/.web-ext-keys`):
@@ -71,18 +79,16 @@ Du brauchst ein eigenes Mozilla-Konto. Der Code wird dabei zur automatischen Pr�
 4. Im Ordner `dist` liegt danach eine signierte `.xpi`.
 5. `about:addons` → Zahnrad → **Add-on aus Datei installieren…** → die `.xpi` auswählen.
 6. Schritte 4 und 5 aus dem temporären Weg einmalig setzen. Sie bleiben dann erhalten.
-6. Empfohlen: im Reiter **Details** die **automatischen Updates** für dieses Add-on ausschalten, damit Firefox dafür nicht bei Mozilla nachfragt.
+7. Empfohlen: im Reiter **Details** die **automatischen Updates** für dieses Add-on ausschalten, damit Firefox dafür nicht bei Mozilla nachfragt.
 
-Bei jeder neuen Version der Erweiterung: in `extension/manifest.json` die `version` erhöhen, Schritt 2 wiederholen, neue `.xpi` installieren.
+Bei jeder neuen Version der Erweiterung: in `extension/manifest.json` die `version` erhöhen, Schritt 3 wiederholen, neue `.xpi` installieren.
 
-Geprüft ist nur, dass der Befehl startet und diese Optionen kennt. Das Signieren selbst wurde nicht ausgeführt, weil es deine Zugangsdaten braucht. Falls es scheitert: die `.xpi` aus Weg B auf `https://addons.mozilla.org/developers/` unter „Neues Add-on einreichen" → „Selbst verteilen" hochladen und die signierte Datei dort herunterladen.
-
-### Dauerhaft, Weg B: Firefox Developer Edition, Nightly oder ESR
+### Eigene Änderungen dauerhaft, Weg B: Firefox Developer Edition, Nightly oder ESR
 
 Diese Firefox-Varianten erlauben unsignierte Erweiterungen.
 
 1. In `about:config` den Wert `xpinstall.signatures.required` auf `false` setzen.
-2. Im Terminal `sh tools/package-firefox.sh` ausführen. Die Datei `dist/cookie-decliner-1.0.0.xpi` liegt bereits bereit.
+2. Im Terminal `sh tools/package-firefox.sh` ausführen. Die Datei liegt danach als `dist/cookie-decliner-<Version>.xpi` bereit.
 3. `about:addons` → Zahnrad → **Add-on aus Datei installieren…** → die `.xpi` auswählen.
 4. Berechtigung für alle Websites und, falls gewünscht, private Fenster wie oben setzen.
 
